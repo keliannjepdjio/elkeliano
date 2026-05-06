@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'inscription</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 350px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .radio-group {
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Inscription</h1>
+
+    <form id="monFormulaire">
+
+        <label>Nom :</label>
+        <input type="text" name="nom" required>
+
+        <label>Prénom :</label>
+        <input type="text" name="prenom" required>
+
+        <label>Classe :</label>
+        <input type="text" name="classe" required>
+
+        <label>Sexe :</label>
+        <div class="radio-group">
+            <input type="radio" name="sexe" value="Homme" required>
+            Homme
+
+            <input type="radio" name="sexe" value="Femme">
+            Femme
+        </div>
+
+        <label>Âge :</label>
+        <select name="age" required>
+            <option value="">Choisir l'âge</option>
+            <option>10 ans</option>
+            <option>11 ans</option>
+            <option>12 ans</option>
+            <option>13 ans</option>
+            <option>14 ans</option>
+            <option>15 ans</option>
+            <option>16 ans</option>
+            <option>17 ans</option>
+            <option>18 ans</option>
+        </select>
+
+        <label>Vous avez fini ?</label>
+        <div class="radio-group">
+            <input type="radio" name="fini" value="Oui" required>
+            Oui
+
+            <input type="radio" name="fini" value="Non">
+            Non
+        </div>
+
+        <button type="submit">S'inscrire</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    const formulaire = document.getElementById("monFormulaire");
+    const message = document.getElementById("message");
+
+    formulaire.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        message.innerHTML = "Inscription envoyée avec succès !";
+    });
+</script>
+
+</body>
+</html>
